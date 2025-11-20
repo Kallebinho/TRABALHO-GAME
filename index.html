@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+    <html lang="pt-br">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz sobre o Brasil</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    </head>
+<body class="bg-light">
+    <header class="bg-success text-white p-4 text-center">
+        <h1>Quiz sobre o Brasil</h1>
+        <p>Teste seus conhecimentos sobre o nosso país!</p>
+    </header>
+
+
+    <main class="container mt-4">
+        <form id="quizForm" class="p-4 bg-white shadow rounded">
+            <h4 class="mb-3">1) Qual é a capital do Brasil?</h4>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q1" id="q1a" value="rio" />
+                    <label class="form-check-label" for="q1a">Rio de Janeiro</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="q1" id="q1b" value="brasilia" />
+                    <label class="form-check-label" for="q1b">Brasília</label>
+                </div>
+
+
+            <h4 class="mt-4 mb-3">2) Quais desses são biomas brasileiros? (marque todos que achar corretos)</h4>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="q2" id="q2amazonia" value="amazonia" />
+                    <label class="form-check-label" for="q2amazonia">Amazônia</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="q2" id="q2cerrado" value="cerrado" />
+                    <label class="form-check-label" for="q2cerrado">Cerrado</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="q2" id="q2caatinga" value="caatinga" />
+                    <label class="form-check-label" for="q2caatinga">Caatinga</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" name="q2" id="q2tundra" value="tundra" />
+                    <label class="form-check-label" for="q2tundra">Tundra</label>
+                </div>
+
+
+            <h4 class="mt-4 mb-3">3) Em que ano o Brasil se tornou independente?</h4>
+            <input type="text" id="q3" class="form-control" placeholder="Ex.: 1945 ou 10 de novembro de 1467" />
+
+
+            <button type="submit" class="btn btn-success mt-4">Enviar Respostas</button>
+        </form>
+
+
+        <section id="resultado" class="mt-4"></section>
+    </main>
+
+
+        <footer class="text-center mt-4 p-3 bg-dark text-white">
+            <p>Quiz sobre o Brasil</p>
+        </footer>
+
+
+    <script>
+        document.getElementById("quizForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+
+        let pontos = 0;
+        let resultadoDiv = document.getElementById("resultado");
+        resultadoDiv.innerHTML = "";
+
+
+    
+        const q1 = document.querySelector('input[name="q1"]:checked');
+        if (!q1) {
+        resultadoDiv.innerHTML = "<p class='text-danger'>Você não respondeu a pergunta 1.</p>";
+        return;
+        }
+        if (q1.value === "brasilia") pontos++;
+
+
+      
+        const q2checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(i => i.value);
+        if (q2checked.length === 0) {
+        resultadoDiv.innerHTML = "<p class='text-danger'>Você não respondeu a pergunta 2.</p>";
+        return;
+        }
+
+
+        const corretosQ2 = ["amazonia", "cerrado", "caatinga"];
+        const marcouSoCorretos = q2checked.every(v => corretosQ2.includes(v)) && corretosQ2.every(v => q2checked.includes(v));
+        if (marcouSoCorretos) pontos++;
+
+
+
+        const q3raw = document.getElementById("q3").value.trim().toLowerCase();
+        if (q3raw === "") {
+        resultadoDiv.innerHTML = "<p class='text-danger'>Você não respondeu a pergunta 3.</p>";
+        return;
+        }
+
+
+        const q3clean = q3raw.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, ' ');
+        const aceita1822 = q3clean.indexOf('1822') !== -1;
+        const aceita7set = q3clean.indexOf('7') !== -1 && q3clean.indexOf('setembro') !== -1;
+        if (aceita1822 || aceita7set) pontos++;
+
+
+       
+        let mensagem = "";
+        if (pontos === 3) mensagem = "Excelente! Você conhece muito sobre o Brasil!";
+        else if (pontos === 2) mensagem = "Muito bom! Falta pouco!";
+        else mensagem = "Você pode melhorar! Tente novamente.";
+
+
+        resultadoDiv.innerHTML = `\
+        <div class='alert alert-info'>\
+        <h4>Você fez ${pontos} ponto(s)!</h4>\
+        <p>${mensagem}</p>\
+        </div>\
+        <button class='btn btn-primary mt-2' onclick='location.reload()'>Reiniciar Quiz</button>\
+        `;
+        });
+    </script>
+</body>
+</html>
